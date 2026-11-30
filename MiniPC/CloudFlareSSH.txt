@@ -1,0 +1,16 @@
+
+# ubuntu 서버  내 명령어
+
+curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | sudo tee /usr/share/keyrings/cloudflare-main.gpg >/dev/null
+echo "deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflare-main.gpg any main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list
+sudo apt update && sudo apt install -y cloudflared
+sudo cloudflared service install <토큰값>
+
+
+# local pc 내 연결 명령어
+
+Host ubuntu-cf
+    HostName ssh.example.com
+    User 사용자명
+    IdentityFile ~/.ssh/id_ed25519
+    ProxyCommand cloudflared access ssh --hostname %h
